@@ -1,10 +1,8 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+
+import { InMemoryMatchRepository } from '@matches/infrastructure/persistence/in-memory-match.repository.ts';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [InMemoryMatchRepository],
 })
 export class AppModule {}
