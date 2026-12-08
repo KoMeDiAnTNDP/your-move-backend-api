@@ -1,1 +1,3 @@
 export const ILLEGAL_MOVE = 'ILLEGAL_MOVE';
+
+export const INCORRECT_MATCH = 'INCORRECT_MATCH';

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { applyChessMove } from '@matches/domain/chess/chess.engine.ts';
+import {
+  applyChessMove,
+  getMatchState,
+} from '@matches/domain/chess/chess.engine.ts';
 import { IllegalChessMoveError } from '@matches/domain/chess/chess.errors.ts';
 
 const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -35,5 +38,35 @@ describe('applyChessMove', () => {
 
     expect(applyMoveWithInvalidFEN).toThrow();
     expect(applyMoveWithInvalidFEN).not.toThrow(IllegalChessMoveError);
+  });
+});
+
+describe('getMatchState', () => {
+  it.each([
+    { halfMoveClock: 99, isDraw: false, canClaimDraw: false },
+    { halfMoveClock: 100, isDraw: false, canClaimDraw: true },
+    { halfMoveClock: 149, isDraw: false, canClaimDraw: true },
+    { halfMoveClock: 150, isDraw: true, canClaimDraw: false },
+  ])(
+    'evaluates the draw rules at $halfMoveClock half-moves',
+    ({ halfMoveClock, isDraw, canClaimDraw }) => {
+      const fen = `4k3/8/8/8/8/8/8/R3K3 w - - ${halfMoveClock} 80`;
+
+      expect(getMatchState(fen, [fen])).toMatchObject({
+        isDraw,
+        canClaimDraw,
+        isCheckmate: false,
+      });
+    },
+  );
+
+  it('gives checkmate priority over both move-count draw rules', () => {
+    const fen = '7k/6Q1/6K1/8/8/8/8/8 b - - 150 80';
+
+    expect(getMatchState(fen, [fen])).toMatchObject({
+      isCheckmate: true,
+      isDraw: false,
+      canClaimDraw: false,
+    });
   });
 });

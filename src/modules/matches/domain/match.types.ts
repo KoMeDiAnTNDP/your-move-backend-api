@@ -1,3 +1,13 @@
+import { Color, Square } from 'chess.js';
+
+export type MatchState = {
+  isDraw: boolean;
+  canClaimDraw: boolean;
+  isCheck: boolean;
+  isCheckmate: boolean;
+  turn: Color;
+};
+
 export type Match = {
   id: string;
   whitePlayerId: string;
@@ -7,10 +17,14 @@ export type Match = {
   version: number;
 };
 
-type ChessPromotion = 'q' | 'r' | 'b' | 'n'
+export type MatchResponse = Match & {
+  state: MatchState;
+};
+
+type ChessPromotion = 'q' | 'r' | 'b' | 'n';
 
 export type ChessMove = {
-  from: string;
-  to: string;
+  from: Square;
+  to: Square;
   promotion?: ChessPromotion;
 };
