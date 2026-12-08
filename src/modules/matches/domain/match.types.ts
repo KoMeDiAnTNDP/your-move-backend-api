@@ -17,7 +17,7 @@ export type Match = {
   version: number;
 };
 
-export type MatchResponse = Match & {
+export type MatchWitchState = Match & {
   state: MatchState;
 };
 
@@ -28,3 +28,5 @@ export type ChessMove = {
   to: Square;
   promotion?: ChessPromotion;
 };
+
+

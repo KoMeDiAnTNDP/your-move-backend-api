@@ -15,7 +15,7 @@ import { IllegalChessMoveError } from '@matches/domain/chess/chess.errors.ts';
 import {
   ChessMove,
   Match,
-  MatchResponse,
+  MatchWitchState,
 } from '@matches/domain/match.types.ts';
 import { InMemoryMatchRepository } from '@matches/infrastructure/persistence/in-memory-match.repository.ts';
 import { ILLEGAL_MOVE, INCORRECT_MATCH } from '@matches/matches.error-codes.ts';
@@ -27,7 +27,7 @@ export class MatchesService {
   createMatch = (
     whitePlayerId: string,
     blackPlayerId: string,
-  ): MatchResponse => {
+  ): MatchWitchState => {
     const match: Match = {
       id: randomUUID(),
       whitePlayerId,
@@ -49,7 +49,7 @@ export class MatchesService {
     matchId: string,
     move: ChessMove,
     expectedVersion: number,
-  ): MatchResponse => {
+  ): MatchWitchState => {
     const match = this.matchesRepository.find(matchId);
 
     if (!match) {

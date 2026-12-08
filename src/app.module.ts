@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 
-import { InMemoryMatchRepository } from '@matches/infrastructure/persistence/in-memory-match.repository.ts';
+import { MatchesModule } from '@matches/matches.module.ts';
 
 @Module({
-  imports: [InMemoryMatchRepository],
+  imports: [MatchesModule],
 })
 export class AppModule {}

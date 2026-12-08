@@ -1,7 +1,10 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { ChessMove, MatchResponse } from '@matches/domain/match.types.ts';
+import type {
+  ChessMove,
+  MatchWitchState,
+} from '@matches/domain/match.types.ts';
 import { InMemoryMatchRepository } from '@matches/infrastructure/persistence/in-memory-match.repository.ts';
 import { ILLEGAL_MOVE } from '@matches/matches.error-codes.ts';
 import { MatchesService } from '@matches/matches.service.ts';
@@ -16,7 +19,7 @@ const KNIGHT_CYCLE: readonly ChessMove[] = [
 describe('MatchesService', () => {
   let matchesRepository: InMemoryMatchRepository;
   let service: MatchesService;
-  let match: MatchResponse;
+  let match: MatchWitchState;
 
   beforeEach(() => {
     matchesRepository = new InMemoryMatchRepository();
@@ -24,7 +27,7 @@ describe('MatchesService', () => {
     match = service.createMatch('white-player-id', 'black-player-id');
   });
 
-  const playKnightCycles = (cycles: number): MatchResponse => {
+  const playKnightCycles = (cycles: number): MatchWitchState => {
     let currentMatch = match;
 
     for (let cycle = 0; cycle < cycles; cycle += 1) {
