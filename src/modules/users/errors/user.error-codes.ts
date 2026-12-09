@@ -1,0 +1,3 @@
+export const USER_ALREADY_EXIST = 'USER_ALREADY_EXIST';
+
+export const USER_NOT_EXIST = 'USER_NOT_EXIST';

@@ -22,6 +22,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@matches/*": ["./src/modules/matches/*"],
+      "@auth/*": ["./src/modules/auth/*"],
+      "@users/*": ["./src/modules/users/*"]
     },
     "noEmit": true,
     "allowImportingTsExtensions": true,
